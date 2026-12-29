@@ -8,7 +8,13 @@ pnpm dev
 pnpm typecheck
 ```
 
-Put local values for `AI_GATEWAY_API_KEY`, `ADMIN_KEY`
+Generate `ADMIN_KEY` with 
+
+```bash
+openssl rand -hex 32
+```
+
+Put local values for `AI_GATEWAY_API_KEY` and `ADMIN_KEY`
 
 ## Git init
 

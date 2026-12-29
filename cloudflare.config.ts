@@ -15,7 +15,12 @@ export default defineConfig({
 		domains: ["locale-api.metalogrom.com"],
     env: {
       ADMIN_KEY: bindings.secret(),
-			WORLD: bindings.text("World"),
+      AI_GATEWAY_API_KEY: bindings.secret(),
+      DB: bindings.d1({
+        id: "58efabec-4820-4faf-b9a4-158cb80c8bf0",
+        name: "locale-db"
+      }),
+      BROWSER: bindings.browser(),
     },
 	},
 });
