@@ -1,5 +1,5 @@
 {
-	"name": "locale-api",
+	"name": "events-api",
 	"private": true,
 	"type": "module",
 	"scripts": {

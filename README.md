@@ -1,4 +1,4 @@
-# Metalogrom Locale API
+# Metalogrom Events API
 
 ## Development
 
@@ -23,7 +23,7 @@ git status
 git add .
 git commit -m "hello world"
 
-git remote add origin https://github.com/maksymiliankarol/locale-api.git
+git remote add origin https://github.com/maksymiliankarol/events-api.git
 git branch -M main
 git push -u origin main
 ```
