@@ -25,9 +25,19 @@ cities.delete("/:id", async (c) => {
 });
 
 cities.get("/:id/sources", async (c) => {
-	const { results } = await c.env.DB.prepare("SELECT id, name, url FROM city_sources WHERE city_id = ?")
+	const { results } = await c.env.DB.prepare(
+		`SELECT s.id, s.name, s.url, s.category, c.label, c.country_code FROM city_sources s
+		 JOIN cities c ON c.id = s.city_id WHERE s.city_id = ?`,
+	)
 		.bind(c.req.param("id"))
-		.all<{ id: number; name: string; url: string }>();
+		.all<{
+			id: number;
+			name: string;
+			url: string;
+			category: string;
+			label: string;
+			country_code: string;
+		}>();
 
 	return c.json(results);
 });

@@ -6,7 +6,7 @@ import { sourceSchema } from "../../lib/schema";
 const sources = new Hono<{ Bindings: Env }>();
 
 sources.post("/", zValidator("json", sourceSchema), async (c) => {
-	const { city_id, name, url } = c.req.valid("json");
+	const { city_id, name, url, category } = c.req.valid("json");
 
 	if (!(await getMarkdown(c.env, url))) {
 		return c.json({ error: "Browser Run could not read this page" }, 422);
@@ -14,11 +14,11 @@ sources.post("/", zValidator("json", sourceSchema), async (c) => {
 
 	// Selecting from cities inserts nothing if the city doesn't exist.
 	const row = await c.env.DB.prepare(
-		`INSERT INTO city_sources (city_id, name, url)
-		 SELECT id, ?, ? FROM cities WHERE id = ?
+		`INSERT INTO city_sources (city_id, name, url, category)
+		 SELECT id, ?, ?, ? FROM cities WHERE id = ?
 		 ON CONFLICT DO NOTHING RETURNING id`,
 	)
-		.bind(name, url, city_id)
+		.bind(name, url, category, city_id)
 		.first<{ id: number }>();
 
 	return row
